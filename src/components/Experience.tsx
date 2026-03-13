@@ -1,6 +1,7 @@
 import { motion, useInView } from 'framer-motion';
 import { useRef, useState, useEffect } from 'react';
 import { Briefcase, ChevronDown, ChevronUp, Terminal, Building2, Calendar } from 'lucide-react';
+import { useTheme } from '../context/ThemeContext';
 
 /* ─── Floating Particles ─── */
 const Particles = () => {
@@ -275,6 +276,7 @@ const Experience = () => {
   const isInView = useInView(ref, { once: true, margin: '-60px' });
   const [lineHeight, setLineHeight] = useState(0);
   const timelineRef = useRef<HTMLDivElement>(null);
+  const { isDark } = useTheme();
 
   useEffect(() => {
     if (timelineRef.current) {
@@ -283,7 +285,7 @@ const Experience = () => {
   }, []);
 
   return (
-    <section id="experience" ref={ref} className="py-24 relative overflow-hidden bg-[#0a0e1a]">
+    <section id="experience" ref={ref} className={`py-24 relative overflow-hidden ${isDark ? 'bg-[#0a0e1a]' : 'bg-slate-50'}`}>
       {/* Background */}
       <Particles />
       <div className="absolute inset-0 pointer-events-none">
